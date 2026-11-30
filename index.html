@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  ScheduGen 0.19.0 (data schema v4)
+  ScheduGen 0.20.0 (data schema v4)
 
   What this file is: ScheduGen, a daily schedule generator. It is one self-contained page that you open by double-click.
 
@@ -17,7 +17,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8WSCumDMWepFhcnSlxSLTm0f6Ss+AQylVpB43F7iL1c='; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; worker-src blob:; frame-src 'none'; object-src 'none'; media-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-P1DywKEOSw8Cgf3OKupX9kCpInW0shhB4HTuAvCOsvg='; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; worker-src blob:; frame-src 'none'; object-src 'none'; media-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ScheduGen</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjI5NiAyNjYgNTQ4IDU0OCI+CiAgPCEtLSBTY2hlZHVHZW4gZmF2aWNvbiAodGhlIHByb2plY3QncyBvd24gYXJ0d29yayk6IGEgY2FsZW5kYXIgd2l0aCBhIHNwYXJrLiBCbGFjayBvbiBsaWdodCB0YWIgYmFycywgd2hpdGUgb24gZGFyayBvbmVzLiAtLT4KICA8c3R5bGU+cGF0aHtmaWxsOiMwMDB9QG1lZGlhIChwcmVmZXJzLWNvbG9yLXNjaGVtZTpkYXJrKXtwYXRoe2ZpbGw6I2ZmZn19PC9zdHlsZT4KICA8cGF0aCBkPSJNNDEyIDMyNCBDNDEyIDMxMC43IDQyMi43IDMwMCA0MzYgMzAwIEM0NDkuMyAzMDAgNDYwIDMxMC43IDQ2MCAzMjQgTDQ2MCAzNjQgTDYyMCAzNjQgTDYyMCAzMjQgQzYyMCAzMTAuNyA2MzAuNyAzMDAgNjQ0IDMwMCBDNjU3LjMgMzAwIDY2OCAzMTAuNyA2NjggMzI0IEw2NjggMzU2LjgzNCBMNjU2LjIzOSAzODQuMjM5IEw2MDkuMDk1IDQwNC40NzEgQzYwNC42ODQgNDA2LjM0OCA2MDAuNzA3IDQwOC45MSA1OTcuMjY0IDQxMiBMNDM2IDQxMiBMMzgwIDQxMiBDMzcxLjIgNDEyIDM2NCA0MTkuMiAzNjQgNDI4IEwzNjQgNDc2IEw1OTcuMjY0IDQ3NiBDNjAwLjcwNyA0NzkuMDkgNjA0LjY4NCA0ODEuNjUyIDYwOS4wOTUgNDgzLjUyOSBMNjU2LjIzOSA1MDMuNzYxIEw2NjQuOTI1IDUyNCBMNjI4IDUyNCBMNjI4IDYwNCBMNzE2IDYwNCBMNzE2IDU3NyBDNzMzLjIxNSA1NzcgNzQ4Ljc4NiA1NjYuNzQ5IDc1NS41MjkgNTUwLjkwNSBMNzY0IDUzMS4xNjYgTDc2NCA3MTYgQzc2NCA3NTEuMyA3MzUuMyA3ODAgNzAwIDc4MCBMMzgwIDc4MCBDMzQ0LjcgNzgwIDMxNiA3NTEuMyAzMTYgNzE2IEwzMTYgNDI4IEMzMTYgMzkyLjcgMzQ0LjcgMzY0IDM4MCAzNjQgTDQxMiAzNjQgWiBNMzY0IDUyNCBMMzY0IDYwNCBMNDUyIDYwNCBMNDUyIDUyNCBaIE01MDAgNTI0IEw1MDAgNjA0IEw1ODAgNjA0IEw1ODAgNTI0IFogTTM2NCA2NTIgTDM2NCA3MTYgQzM2NCA3MjQuOCAzNzEuMiA3MzIgMzgwIDczMiBMNDUyIDczMiBMNDUyIDY1MiBaIE01MDAgNjUyIEw1MDAgNzMyIEw1ODAgNzMyIEw1ODAgNjUyIFogTTYyOCA2NTIgTDYyOCA3MzIgTDcwMCA3MzIgQzcwOC44IDczMiA3MTYgNzI0LjggNzE2IDcxNiBMNzE2IDY1MiBaIi8+CiAgPHBhdGggZD0iTTY5OS40NjIgMzQ2LjkxMyBDNzAyLjI3NSAzNDAuMjc1IDcwOC44IDMzNiA3MTYgMzM2IEM3MjMuMiAzMzYgNzI5LjcyNSAzNDAuMjc1IDczMi41MzggMzQ2LjkxMyBMNzUwLjQ1IDM4OC42NTMgTDc1Ni43MjUgNDAzLjI3NSBMNzU5LjUyNSA0MDQuNDc3IEw3NTkuNTI1IDQwNC40NzcgTDgxMy4wODcgNDI3LjQ2MiBDODE5LjcyNSA0MzAuMjc1IDgyNCA0MzYuOCA4MjQgNDQ0IEM4MjQgNDUxLjIgODE5LjcyNSA0NTcuNzI1IDgxMy4wODcgNDYwLjUzOCBMNzY0IDQ4MS42MDMgTDc1Ni43MjUgNDg0LjcyNSBMNzMyLjUzOCA1NDEuMDg3IEM3MjkuNzI1IDU0Ny43MjUgNzIzLjIgNTUyIDcxNiA1NTIgQzcwOC44IDU1MiA3MDIuMjc1IDU0Ny43MjUgNjk5LjQ2MiA1NDEuMDg3IEw2OTIuMTMgNTI0IEw2NzUuMjc1IDQ4NC43MjUgTDY1NC45NDQgNDc2IEw2MTguOTEzIDQ2MC41MzggQzYxMi4yNzUgNDU3LjcyNSA2MDggNDUxLjIgNjA4IDQ0NCBDNjA4IDQzNi44IDYxMi4yNzUgNDMwLjI3NSA2MTguOTEzIDQyNy40NjIgTDY1NC45NDQgNDEyIEw2NzUuMjc1IDQwMy4yNzUgTDY5Mi4xMyAzNjQgWiIvPgo8L3N2Zz4K">
@@ -57,7 +57,9 @@
     --series-PF: #1baf7a;
     --series-ALL: #e87ba4;
     --series-FD: #eb6834;
-    --series-TOP: #008300;   /* slot 6, used only in the one-person ring (IF, FD, PF, CIC, ALL, TOP validated together) */
+    --series-TOP: #008300;   /* slot 6, used only in the one-person ring (IF, FD, PF, CIC, ALL, TOP, MID, OD validated together) */
+    --series-MID: #6250d6;   /* slot 7: the part of a Mid past the end of the grid */
+    --series-OD: #e34948;    /* slot 8: other duties (supervisors) */
     --series-one: #2a78d6;  /* a single series */
     --chart-grid: #E3EBDD;
     /* The schedule grid is "paper" in both themes: the configured cell colours are chosen for white, and must look the
@@ -154,6 +156,8 @@
     --series-ALL: #d55181;
     --series-FD: #d95926;
     --series-TOP: #0ca30c;
+    --series-MID: #9085e9;
+    --series-OD: #e66767;
     --series-one: #3987e5;
     --chart-grid: #40352D;
 }
@@ -239,6 +243,8 @@
         --series-ALL: #d55181;
         --series-FD: #d95926;
         --series-TOP: #0ca30c;
+        --series-MID: #9085e9;
+        --series-OD: #e66767;
         --series-one: #3987e5;
         --chart-grid: #40352D;
     }
@@ -887,8 +893,8 @@ table.past-days td, table.past-days th { padding: 6px 12px; }
 .chart .row:hover .hit, .chart .row:focus .hit, .chart .col:hover .hit, .chart .col:focus .hit { fill: var(--bg-sidebar-hover); }
 .chart .row:focus, .chart .col:focus { outline: none; }
 .chart .row:focus-visible .hit, .chart .col:focus-visible .hit { stroke: var(--focus-ring); stroke-width: 2; }
-.s-IF { fill: var(--series-IF); } .s-CIC { fill: var(--series-CIC); } .s-PF { fill: var(--series-PF); } .s-ALL { fill: var(--series-ALL); } .s-FD { fill: var(--series-FD); } .s-TOP { fill: var(--series-TOP); } .s-one { fill: var(--series-one); }
-.ring-IF { stroke: var(--series-IF); } .ring-CIC { stroke: var(--series-CIC); } .ring-PF { stroke: var(--series-PF); } .ring-ALL { stroke: var(--series-ALL); } .ring-FD { stroke: var(--series-FD); } .ring-TOP { stroke: var(--series-TOP); }
+.s-IF { fill: var(--series-IF); } .s-CIC { fill: var(--series-CIC); } .s-PF { fill: var(--series-PF); } .s-ALL { fill: var(--series-ALL); } .s-FD { fill: var(--series-FD); } .s-TOP { fill: var(--series-TOP); } .s-MID { fill: var(--series-MID); } .s-OD { fill: var(--series-OD); } .s-one { fill: var(--series-one); }
+.ring-IF { stroke: var(--series-IF); } .ring-CIC { stroke: var(--series-CIC); } .ring-PF { stroke: var(--series-PF); } .ring-ALL { stroke: var(--series-ALL); } .ring-FD { stroke: var(--series-FD); } .ring-TOP { stroke: var(--series-TOP); } .ring-MID { stroke: var(--series-MID); } .ring-OD { stroke: var(--series-OD); }
 .chart .ring { fill: none; }
 .chart .gapline { stroke: var(--bg-surface); stroke-width: 2; }
 .chart .callout { stroke: var(--text-secondary); stroke-width: 1; fill: none; }
@@ -1068,7 +1074,7 @@ h2 .qtip, h1 .qtip { font-size: 1rem; }
                 <input type="file" id="import-file-input" accept=".json" style="display: none;">
                 <button type="button" class="btn" id="btn-theme" style="margin-top: 8px;" title="Switch between light and dark"><svg class="icon" aria-hidden="true"><use href="#icon-moon"></use></svg> <span class="nav-label">Light or dark</span></button>
             </div>
-            <div class="build-stamp nav-label" id="build-stamp">ScheduGen 0.19.0 (data schema v4)</div>
+            <div class="build-stamp nav-label" id="build-stamp">ScheduGen 0.20.0 (data schema v4)</div>
         </div>
     </nav>
 
@@ -1093,7 +1099,7 @@ h2 .qtip, h1 .qtip { font-size: 1rem; }
                 <button type="button" class="home-card" id="home-prefs"><svg class="icon" aria-hidden="true"><use href="#icon-sliders"></use></svg><span><strong>Application preferences</strong><small>Colour, font, text size and theme</small></span></button>
             </div>
             <div id="home-link" class="home-link" hidden></div>
-            <p class="home-foot small muted"><button type="button" class="link-btn" id="home-tour">Take the tour</button> <span aria-hidden="true">&middot;</span> ScheduGen 0.19.0 (data schema v4)</p>
+            <p class="home-foot small muted"><button type="button" class="link-btn" id="home-tour">Take the tour</button> <span aria-hidden="true">&middot;</span> ScheduGen 0.20.0 (data schema v4)</p>
         </section>
 
         <section id="view-schedule" class="view-section xl">
@@ -1358,7 +1364,14 @@ h2 .qtip, h1 .qtip { font-size: 1rem; }
                 <button type="button" class="btn" id="hist-import-file-btn">Import past days (.json)</button>
                 <input type="file" id="hist-import-file" accept=".json" hidden>
             </div>
-            <h2>Add a past day from Excel <button type="button" class="qtip" aria-label="More about this: Copy the whole day tab in Excel, from the row of initials down to the 00:00 row, with its time column. Choose the date, click the box and press Ctrl+V. Check the preview, then keep it." data-tip="Copy the whole day tab in Excel, from the row of initials down to the 00:00 row, with its time column. Choose the date, click the box and press Ctrl+V. Check the preview, then keep it."><svg class="icon" aria-hidden="true"><use href="#icon-question"></use></svg></button></h2>
+            <h2>Add past days from an Excel workbook <button type="button" class="qtip" aria-label="More about this: Choose the schedule workbook (.xlsx). Tick the day tabs to keep and check their dates; a date is suggested from the tab name (11-24, 2-24 (Better), 2-25-26). Nothing in the workbook is changed." data-tip="Choose the schedule workbook (.xlsx). Tick the day tabs to keep and check their dates; a date is suggested from the tab name (11-24, 2-24 (Better), 2-25-26). Nothing in the workbook is changed."><svg class="icon" aria-hidden="true"><use href="#icon-question"></use></svg></button></h2>
+            <div class="row-gap">
+                <button type="button" class="btn" id="hist-file-btn">Choose an Excel file (.xlsx)</button>
+                <input type="file" id="hist-file" accept=".xlsx" hidden>
+                <span id="hist-file-name" class="small muted" aria-live="polite"></span>
+            </div>
+            <div id="hist-tabs" aria-live="polite"></div>
+            <h2>Or paste one day tab <button type="button" class="qtip" aria-label="More about this: Copy the whole day tab in Excel, from the row of initials down to the 00:00 row, with its time column. Choose the date, click the box and press Ctrl+V. Check the preview, then keep it." data-tip="Copy the whole day tab in Excel, from the row of initials down to the 00:00 row, with its time column. Choose the date, click the box and press Ctrl+V. Check the preview, then keep it."><svg class="icon" aria-hidden="true"><use href="#icon-question"></use></svg></button></h2>
             <div class="row-gap">
                 <label for="hist-import-date" class="form-label" style="margin: 0;">Date of that day</label>
                 <input type="date" id="hist-import-date" class="form-control" style="width: auto;">
@@ -1391,7 +1404,7 @@ h2 .qtip, h1 .qtip { font-size: 1rem; }
             <div id="rep-body">
                 <div id="rep-tiles" class="grid-4"></div>
                 <section class="rep-card" aria-labelledby="rep-h-person">
-                    <h2 id="rep-h-person">Hours on position and TOP, by person</h2>
+                    <h2 id="rep-h-person">Hours on position, TOP, MID and OD, by person <button type="button" class="qtip" aria-label="More about this: MID is the part of a Mid shift after the last row of the schedule. No positions are planned there yet; it is counted so each person's total hours add up. OD is other duties; a supervisor's blank cell counts as OD." data-tip="MID is the part of a Mid shift after the last row of the schedule. No positions are planned there yet; it is counted so each person's total hours add up. OD is other duties; a supervisor's blank cell counts as OD."><svg class="icon" aria-hidden="true"><use href="#icon-question"></use></svg></button></h2>
                     <p class="hint">Click a person for their split.</p>
                     <div id="rep-ring-bar" class="rep-ring-bar" hidden><button type="button" class="btn small" id="rep-ring-back">Back to everyone</button><span id="rep-ring-note" class="small muted"></span></div>
                     <div id="rep-legend" class="legend"></div>
@@ -1424,7 +1437,7 @@ h2 .qtip, h1 .qtip { font-size: 1rem; }
         <!-- About and privacy -->
         <section id="view-about" class="view-section">
             <h1>About and privacy</h1>
-            <p><strong>ScheduGen 0.19.0 (data schema v4)</strong></p>
+            <p><strong>ScheduGen 0.20.0 (data schema v4)</strong></p>
             <p>ScheduGen builds a first draft of the daily position schedule. It is a single page that runs entirely inside this browser tab.</p>
             <h2>What it does and does not do</h2>
             <ul class="plain-list">
@@ -2928,6 +2941,10 @@ h2 .qtip, h1 .qtip { font-size: 1rem; }
 
   // src/solver/solve.js
   var ALL42 = ["PF", "FD", "IF", "CIC"];
+  function afterOf(p) {
+    const a = p && p.after | 0;
+    return a > 0 && a <= 48 ? a : 0;
+  }
   function prepareProblem(problem, cfg) {
     const slots = problem.slots || 40, first = problem.firstSlotMin == null ? 270 : problem.firstSlotMin;
     const clamp = function(v) {
@@ -2955,7 +2972,8 @@ h2 .qtip, h1 .qtip { font-size: 1rem; }
         prefs: { CIC: p.prefs && p.prefs.CIC || "Neutral", positions },
         start: clamp(p.start),
         end: clamp(p.end),
-        overtime: !!p.overtime
+        overtime: !!p.overtime,
+        after: afterOf(p)
       };
     });
     const cicInfo = {};
@@ -3081,7 +3099,8 @@ h2 .qtip, h1 .qtip { font-size: 1rem; }
         prefs: p.prefs,
         overtime: p.overtime,
         start: p.start,
-        end: p.end
+        end: p.end,
+        after: p.after
       };
     });
     return { schedule: { title: prep.title, season: prep.season, slots, firstSlotMin: prep.first, people, grid: st.grid }, warnings: st.warnings, unfilled: st.shortfall.length };
@@ -3832,7 +3851,8 @@ h2 .qtip, h1 .qtip { font-size: 1rem; }
         prefs: p.prefs || { CIC: "Neutral", positions: flags(orderedTrainable(["PF", "FD", "IF"]), "Neutral") },
         overtime: !!p.overtime,
         start: Math.max(0, Math.min(raw.slots, p.start | 0)),
-        end: Math.max(0, Math.min(raw.slots, p.end | 0))
+        end: Math.max(0, Math.min(raw.slots, p.end | 0)),
+        after: p.after > 0 && p.after <= 48 ? p.after | 0 : 0
       });
     }
     const grid2 = {};
@@ -6074,7 +6094,9 @@ h2 .qtip, h1 .qtip { font-size: 1rem; }
       if (p.status === "needs_review") return why(p.interp.status !== "ok" ? "Shift code needs review." : "Listed more than once.");
       const iv = p.interp;
       const start2 = Math.max(0, Math.ceil((iv.startMin - first2) / 30));
-      const end2 = Math.min(slots, Math.round((iv.startMin + iv.lengthH * 60 - first2) / 30));
+      const fullEnd = Math.round((iv.startMin + iv.lengthH * 60 - first2) / 30);
+      const end2 = Math.min(slots, fullEnd);
+      const after = Math.max(0, fullEnd - Math.max(end2, start2));
       if (start2 >= slots || end2 <= start2) return why("Shift is outside the schedule window.");
       const role = p.columnRole;
       const d = p.db;
@@ -6089,7 +6111,8 @@ h2 .qtip, h1 .qtip { font-size: 1rem; }
         prefs: d.prefs,
         start: start2,
         end: end2,
-        overtime: !!p.overtime
+        overtime: !!p.overtime,
+        after
       });
     });
     const sups = {};
@@ -7223,6 +7246,10 @@ h2 .qtip, h1 .qtip { font-size: 1rem; }
 
   // src/solver/solve.js
   var ALL42 = ["PF", "FD", "IF", "CIC"];
+  function afterOf(p) {
+    const a = p && p.after | 0;
+    return a > 0 && a <= 48 ? a : 0;
+  }
   function prepareProblem(problem, cfg) {
     const slots = problem.slots || 40, first2 = problem.firstSlotMin == null ? 270 : problem.firstSlotMin;
     const clamp = function(v) {
@@ -7250,7 +7277,8 @@ h2 .qtip, h1 .qtip { font-size: 1rem; }
         prefs: { CIC: p.prefs && p.prefs.CIC || "Neutral", positions },
         start: clamp(p.start),
         end: clamp(p.end),
-        overtime: !!p.overtime
+        overtime: !!p.overtime,
+        after: afterOf(p)
       };
     });
     const cicInfo = {};
@@ -7376,7 +7404,8 @@ h2 .qtip, h1 .qtip { font-size: 1rem; }
         prefs: p.prefs,
         overtime: p.overtime,
         start: p.start,
-        end: p.end
+        end: p.end,
+        after: p.after
       };
     });
     return { schedule: { title: prep.title, season: prep.season, slots, firstSlotMin: prep.first, people, grid: st.grid }, warnings: st.warnings, unfilled: st.shortfall.length };
@@ -8287,9 +8316,9 @@ h2 .qtip, h1 .qtip { font-size: 1rem; }
         refresh();
       });
     });
-    const problems2 = must.length + rules.length;
+    const problems = must.length + rules.length;
     if (state.working) {
-      flow.problems = state.paused ? null : problems2;
+      flow.problems = state.paused ? null : problems;
       renderSteps();
     }
     const plural = function(n, w) {
@@ -8304,8 +8333,8 @@ h2 .qtip, h1 .qtip { font-size: 1rem; }
       return;
     }
     h2.title = "Show or hide the list of problems and warnings";
-    h2.className = "btn health " + (problems2 ? "bad" : warn.length && showWarnings ? "warn" : "ok");
-    h2.innerHTML = '<span class="mark" aria-hidden="true">' + (problems2 ? "!" : warn.length && showWarnings ? "?" : '<span class="tick"></span>') + "</span> " + plural(problems2, "problem") + (showWarnings ? ", " + plural(warn.length, "warning") : "");
+    h2.className = "btn health " + (problems ? "bad" : warn.length && showWarnings ? "warn" : "ok");
+    h2.innerHTML = '<span class="mark" aria-hidden="true">' + (problems ? "!" : warn.length && showWarnings ? "?" : '<span class="tick"></span>') + "</span> " + plural(problems, "problem") + (showWarnings ? ", " + plural(warn.length, "warning") : "");
   }
   function docked() {
     return !!prefs().dock;
@@ -11382,7 +11411,9 @@ h2 .qtip, h1 .qtip { font-size: 1rem; }
       firstSlotMin: day.firstSlotMin,
       slots: day.slots,
       people: day.people.map(function(p) {
-        return { id: p.id, role: p.role, start: p.start, end: p.end, overtime: !!p.overtime };
+        const o = { id: p.id, role: p.role, start: p.start, end: p.end, overtime: !!p.overtime };
+        if (p.after > 0) o.after = p.after;
+        return o;
       }),
       grid: grid2
     };
@@ -11400,6 +11431,7 @@ h2 .qtip, h1 .qtip { font-size: 1rem; }
         start: p.start,
         end: p.end,
         overtime: p.overtime,
+        after: p.after || 0,
         certs: s ? Object.assign({}, s.certs) : flags(orderedCodes(["PF", "FD", "IF", "CIC"]), false),
         trainingOn: s ? Object.assign({}, s.trainingOn) : flags(orderedTrainable(["PF", "FD", "IF"]), false),
         ojti: s ? !!s.ojti : false,
@@ -11439,7 +11471,9 @@ h2 .qtip, h1 .qtip { font-size: 1rem; }
         return String(c).toUpperCase().replace(/[^A-Z0-9/$ ]/g, "").trim().slice(0, 16);
       }).join("|");
       const start2 = Math.max(0, Math.min(e.slots, p.start | 0)), end2 = Math.max(start2, Math.min(e.slots, p.end | 0));
-      people.push({ id: p.id, role: ROLES2.indexOf(p.role) > -1 ? p.role : "CPC", start: start2, end: end2, overtime: p.overtime === true });
+      const q = { id: p.id, role: ROLES2.indexOf(p.role) > -1 ? p.role : "CPC", start: start2, end: end2, overtime: p.overtime === true };
+      if (Number.isInteger(p.after) && p.after > 0 && p.after <= 48 && end2 === e.slots) q.after = p.after;
+      people.push(q);
     }
     return {
       date,
@@ -11914,7 +11948,7 @@ h2 .qtip, h1 .qtip { font-size: 1rem; }
   // src/app/reports.js
   var POSITIONS2 = ["IF", "FD", "PF", "CIC", "ALL"];
   function personDay(p, day) {
-    const s = { CIC: 0, IF: 0, FD: 0, PF: 0, ALL: 0, TOP: 0, OD: 0, SS: 0, training: 0, other: 0, shift: 0 };
+    const s = { CIC: 0, IF: 0, FD: 0, PF: 0, ALL: 0, TOP: 0, MID: 0, OD: 0, SS: 0, training: 0, other: 0, shift: 0 };
     for (let i = p.start; i < p.end; i++) {
       const c = parseCell(day.grid[p.id][i]);
       s.shift += 0.5;
@@ -11924,8 +11958,12 @@ h2 .qtip, h1 .qtip { font-size: 1rem; }
       else if (c.kind === "top") s.TOP += 0.5;
       else if (c.kind === "od") s.OD += 0.5;
       else if (c.kind === "ss") s.SS += 0.5;
+      else if (c.kind === "empty" && p.role === "Sup") s.OD += 0.5;
       else if (c.kind !== "empty") s.other += 0.5;
     }
+    const after = p.end > p.start && p.after > 0 ? p.after : 0;
+    s.MID = after / 2;
+    s.shift += s.MID;
     return s;
   }
   function summarize(days) {
@@ -11941,7 +11979,7 @@ h2 .qtip, h1 .qtip { font-size: 1rem; }
       let onPos = 0;
       d.day.people.forEach(function(p) {
         const s = personDay(p, d.day);
-        const t = persons[p.id] || (persons[p.id] = { id: p.id, role: p.role, days: 0, CIC: 0, IF: 0, FD: 0, PF: 0, ALL: 0, TOP: 0, OD: 0, SS: 0, training: 0, shift: 0 });
+        const t = persons[p.id] || (persons[p.id] = { id: p.id, role: p.role, days: 0, CIC: 0, IF: 0, FD: 0, PF: 0, ALL: 0, TOP: 0, MID: 0, OD: 0, SS: 0, training: 0, shift: 0 });
         t.role = p.role;
         t.days++;
         Object.keys(s).forEach(function(k) {
@@ -12008,8 +12046,8 @@ h2 .qtip, h1 .qtip { font-size: 1rem; }
         ["Problems found", s.totals.problems],
         ["Warnings", s.totals.warnings]
       ],
-      persons: [["Person", "Role", "Days", "IF", "CIC", "PF", "ALL", "FD", "On position", "TOP", "OD", "SS", "Training"]].concat(s.persons.map(function(p) {
-        return [p.id, p.role, p.days, r1(p.IF), r1(p.CIC), r1(p.PF), r1(p.ALL), r1(p.FD), r1(p.position), r1(p.TOP), r1(p.OD), r1(p.SS), r1(p.training)];
+      persons: [["Person", "Role", "Days", "IF", "CIC", "PF", "ALL", "FD", "On position", "TOP", "MID", "OD", "SS", "Training"]].concat(s.persons.map(function(p) {
+        return [p.id, p.role, p.days, r1(p.IF), r1(p.CIC), r1(p.PF), r1(p.ALL), r1(p.FD), r1(p.position), r1(p.TOP), r1(p.MID), r1(p.OD), r1(p.SS), r1(p.training)];
       })),
       days: [["Date", "People", "Hours on position", "Problems", "Warnings"]].concat(s.days.map(function(d) {
         return [d.date, d.people, r1(d.onPosition), d.problems, d.warnings];
@@ -12779,10 +12817,10 @@ h2 .qtip, h1 .qtip { font-size: 1rem; }
     const rowH = 26, bar = 16, left = 64, right = 56, top = 8, width = Math.max(420, host.clientWidth || 720);
     const plotW = width - left - right, height = top + persons.length * rowH + 28;
     const total = function(p) {
-      return p.position + (p.TOP || 0);
+      return p.position + (p.TOP || 0) + (p.MID || 0) + (p.OD || 0);
     };
     const max = niceMax(Math.max.apply(null, persons.map(total)));
-    const svg = el("svg", { width, height, viewBox: "0 0 " + width + " " + height, role: "img", "aria-label": "Hours on position and TOP by person; the same values are in the table below" });
+    const svg = el("svg", { width, height, viewBox: "0 0 " + width + " " + height, role: "img", "aria-label": "Hours on position, TOP, MID and OD by person; the same values are in the table below" });
     for (let k = 0; k <= 4; k++) {
       const x = left + plotW * k / 4;
       svg.appendChild(el("line", { x1: x, x2: x, y1: top, y2: height - 22, class: "grid" }));
@@ -12826,8 +12864,8 @@ h2 .qtip, h1 .qtip { font-size: 1rem; }
     });
     host.appendChild(svg);
   }
-  var RING = POSITIONS2.concat(["TOP"]);
-  var RING_NAMES = { IF: "IF", FD: "FD", PF: "PF", CIC: "CIC", ALL: "ALL", TOP: "TOP" };
+  var RING = POSITIONS2.concat(["TOP", "MID", "OD"]);
+  var RING_NAMES = { IF: "IF", FD: "FD", PF: "PF", CIC: "CIC", ALL: "ALL", TOP: "TOP", MID: "MID", OD: "OD" };
   var ring = null;
   var ease = function(t) {
     return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -13791,7 +13829,6 @@ h2 .qtip, h1 .qtip { font-size: 1rem; }
     } else pending3 = null;
     render8(r);
   }
-  var book = null;
   async function inflateRaw(bytes, max) {
     if (typeof DecompressionStream === "undefined") throw new Error("This browser cannot open Excel files. Paste the day tab instead.");
     let ds;
@@ -13838,148 +13875,153 @@ h2 .qtip, h1 .qtip { font-size: 1rem; }
       pick: false
     };
   }
-  function selected() {
-    return book ? book.tabs.filter(function(t) {
-      return t.pick && t.day;
-    }) : [];
-  }
-  function problems() {
-    const sel = selected(), out = [], seen = {};
-    sel.forEach(function(t) {
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(t.date)) out.push('"' + t.name + '" needs a date.');
-      else if (seen[t.date]) out.push('"' + seen[t.date] + '" and "' + t.name + '" are both set to ' + t.date + ". Each day can be kept once.");
-      else seen[t.date] = t.name;
-    });
-    return out;
-  }
-  function renderTabs() {
-    const out = $15("open-tabs");
-    if (!book) {
-      out.innerHTML = "";
-      return;
+  function workbookImport(px) {
+    let book = null;
+    function selected() {
+      return book ? book.tabs.filter(function(t) {
+        return t.pick && t.day;
+      }) : [];
     }
-    const hiddenCount = book.tabs.filter(function(t) {
-      return t.hidden;
-    }).length;
-    const shown = book.tabs.filter(function(t) {
-      return book.showHidden || !t.hidden;
-    });
-    const sel = selected(), probs = problems();
-    let html = '<div class="row-gap">' + (hiddenCount ? '<label class="checkbox-label"><input type="checkbox" id="open-show-hidden"' + (book.showHidden ? " checked" : "") + "> Show hidden tabs (" + hiddenCount + ")</label>" : "") + '<span class="small muted">' + book.tabs.filter(function(t) {
-      return t.day;
-    }).length + " of " + book.tabs.length + " tabs are day tabs</span></div>";
-    html += '<div class="table-container scroll"><table class="open-tabs"><thead><tr><th><span class="sr-only">Import</span></th><th>Tab</th><th>Date</th><th>What is in it</th></tr></thead><tbody>' + shown.map(function(t) {
-      const i = book.tabs.indexOf(t);
-      const what = t.day ? t.day.people.length + " people" + (t.notes.length ? ' <span class="muted small">(' + t.notes.length + " note" + (t.notes.length === 1 ? "" : "s") + ")</span>" : "") : '<span class="muted">' + esc(t.reason) + "</span>";
-      return "<tr" + (t.day ? "" : ' class="dim"') + '><td><input type="checkbox" data-tab="' + i + '"' + (t.pick ? " checked" : "") + (t.day ? "" : " disabled") + ' aria-label="Import ' + esc(t.name) + '"></td><td><strong>' + esc(t.name) + "</strong>" + (t.hidden ? ' <span class="badge">hidden</span>' : "") + "</td><td>" + (t.day ? '<input type="date" class="form-control" data-tab-date="' + i + '" value="' + esc(t.date) + '" aria-label="Date of ' + esc(t.name) + '">' : '<span class="muted" aria-hidden="true">&ndash;</span>') + "</td><td>" + what + "</td></tr>";
-    }).join("") + "</tbody></table></div>";
-    const notes = [];
-    sel.forEach(function(t) {
-      t.notes.forEach(function(n2) {
-        notes.push(t.name + ": " + n2);
+    function problems() {
+      const sel = selected(), out = [], seen = {};
+      sel.forEach(function(t) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(t.date)) out.push('"' + t.name + '" needs a date.');
+        else if (seen[t.date]) out.push('"' + seen[t.date] + '" and "' + t.name + '" are both set to ' + t.date + ". Each day can be kept once.");
+        else seen[t.date] = t.name;
       });
-    });
-    html += noticeList("bad", "Before importing", probs) + (notes.length ? '<details class="shift-details"><summary>' + notes.length + " note" + (notes.length === 1 ? "" : "s") + ' on the ticked tabs</summary><ul class="small">' + notes.map(function(n2) {
-      return "<li>" + esc(n2) + "</li>";
-    }).join("") + "</ul></details>" : "");
-    const n = sel.length, blocked = !!probs.length;
-    html += '<div class="row-gap"><button type="button" class="btn primary" id="open-keep"' + (n && !blocked ? "" : " disabled") + ">Keep " + (n ? n + " " : "") + "as past day" + (n === 1 ? "" : "s") + '</button><button type="button" class="btn" id="open-edit"' + (n === 1 && !blocked ? "" : " disabled") + ' title="Tick exactly one tab to open it as the schedule in progress">Open to edit</button></div><p class="hint">Past days keep each schedule and its hours for currency and fairness' + (prefs().useHistory ? ", listed under History and currency." : ". They are listed under History and currency once history is turned on in Settings.") + " Open to edit makes one tab the schedule in progress.</p>";
-    out.innerHTML = html;
-  }
-  function onFile(e) {
-    const f = e.target.files && e.target.files[0];
-    e.target.value = "";
-    if (!f) return;
-    $15("open-file-name").textContent = "Reading " + f.name + "...";
-    f.arrayBuffer().then(function(buf) {
-      return readWorkbook(new Uint8Array(buf), inflateRaw);
-    }).then(function(sheets) {
-      book = { file: f.name, tabs: sheets.map(readTab), showHidden: false };
-      $15("open-file-name").textContent = f.name + ": " + sheets.length + " tab" + (sheets.length === 1 ? "" : "s");
-      renderTabs();
-    }).catch(function(err) {
-      book = null;
-      renderTabs();
-      $15("open-file-name").textContent = "";
-      toast("Could not read " + f.name + ": " + err.message, "error");
-    });
-  }
-  function keepSelected() {
-    const sel = selected().slice().sort(function(a, b) {
-      return a.date < b.date ? -1 : 1;
-    });
-    if (!sel.length || problems().length) return;
-    const existing = sel.filter(function(t) {
-      return isPastDay(t.date);
-    }).map(function(t) {
-      return t.date;
-    });
-    const go2 = existing.length ? ask({ title: "Replace " + existing.length + " past day" + (existing.length === 1 ? "" : "s") + "?", ok: "Replace", message: existing.join(", ") + (existing.length === 1 ? " is" : " are") + " already in the past days and will be replaced with the tabs from the workbook." }) : Promise.resolve(true);
-    go2.then(function(yes) {
-      if (!yes) return;
-      let kept = [];
-      return sel.reduce(function(chain, t) {
-        return chain.then(function() {
-          const day = Object.assign({}, t.day, { season: seasonFor(t.date, config()) });
-          return keepPastDay(t.date, day).then(function(ok) {
-            if (ok) kept.push(t.date);
+      return out;
+    }
+    function renderTabs() {
+      const out = $15(px + "-tabs");
+      if (!book) {
+        out.innerHTML = "";
+        return;
+      }
+      const hiddenCount = book.tabs.filter(function(t) {
+        return t.hidden;
+      }).length;
+      const shown = book.tabs.filter(function(t) {
+        return book.showHidden || !t.hidden;
+      });
+      const sel = selected(), probs = problems();
+      let html = '<div class="row-gap">' + (hiddenCount ? '<label class="checkbox-label"><input type="checkbox" id="' + px + '-show-hidden"' + (book.showHidden ? " checked" : "") + "> Show hidden tabs (" + hiddenCount + ")</label>" : "") + '<span class="small muted">' + book.tabs.filter(function(t) {
+        return t.day;
+      }).length + " of " + book.tabs.length + " tabs are day tabs</span></div>";
+      html += '<div class="table-container scroll"><table class="open-tabs"><thead><tr><th><span class="sr-only">Import</span></th><th>Tab</th><th>Date</th><th>What is in it</th></tr></thead><tbody>' + shown.map(function(t) {
+        const i = book.tabs.indexOf(t);
+        const what = t.day ? t.day.people.length + " people" + (t.notes.length ? ' <span class="muted small">(' + t.notes.length + " note" + (t.notes.length === 1 ? "" : "s") + ")</span>" : "") : '<span class="muted">' + esc(t.reason) + "</span>";
+        return "<tr" + (t.day ? "" : ' class="dim"') + '><td><input type="checkbox" data-tab="' + i + '"' + (t.pick ? " checked" : "") + (t.day ? "" : " disabled") + ' aria-label="Import ' + esc(t.name) + '"></td><td><strong>' + esc(t.name) + "</strong>" + (t.hidden ? ' <span class="badge">hidden</span>' : "") + "</td><td>" + (t.day ? '<input type="date" class="form-control" data-tab-date="' + i + '" value="' + esc(t.date) + '" aria-label="Date of ' + esc(t.name) + '">' : '<span class="muted" aria-hidden="true">&ndash;</span>') + "</td><td>" + what + "</td></tr>";
+      }).join("") + "</tbody></table></div>";
+      const notes = [];
+      sel.forEach(function(t) {
+        t.notes.forEach(function(n2) {
+          notes.push(t.name + ": " + n2);
+        });
+      });
+      html += noticeList("bad", "Before importing", probs) + (notes.length ? '<details class="shift-details"><summary>' + notes.length + " note" + (notes.length === 1 ? "" : "s") + ' on the ticked tabs</summary><ul class="small">' + notes.map(function(n2) {
+        return "<li>" + esc(n2) + "</li>";
+      }).join("") + "</ul></details>" : "");
+      const n = sel.length, blocked = !!probs.length;
+      html += '<div class="row-gap"><button type="button" class="btn primary" id="' + px + '-keep"' + (n && !blocked ? "" : " disabled") + ">Keep " + (n ? n + " " : "") + "as past day" + (n === 1 ? "" : "s") + '</button><button type="button" class="btn" id="' + px + '-edit"' + (n === 1 && !blocked ? "" : " disabled") + ' title="Tick exactly one tab to open it as the schedule in progress">Open to edit</button></div><p class="hint">Past days keep each schedule and its hours for currency and fairness' + (px === "hist" ? ", listed under Past days above." : prefs().useHistory ? ", listed under History and currency." : ". They are listed under History and currency once history is turned on in Settings.") + " Open to edit makes one tab the schedule in progress.</p>";
+      out.innerHTML = html;
+    }
+    function onFile(e) {
+      const f = e.target.files && e.target.files[0];
+      e.target.value = "";
+      if (!f) return;
+      $15(px + "-file-name").textContent = "Reading " + f.name + "...";
+      f.arrayBuffer().then(function(buf) {
+        return readWorkbook(new Uint8Array(buf), inflateRaw);
+      }).then(function(sheets) {
+        book = { file: f.name, tabs: sheets.map(readTab), showHidden: false };
+        $15(px + "-file-name").textContent = f.name + ": " + sheets.length + " tab" + (sheets.length === 1 ? "" : "s");
+        renderTabs();
+      }).catch(function(err) {
+        book = null;
+        renderTabs();
+        $15(px + "-file-name").textContent = "";
+        toast("Could not read " + f.name + ": " + err.message, "error");
+      });
+    }
+    function keepSelected() {
+      const sel = selected().slice().sort(function(a, b) {
+        return a.date < b.date ? -1 : 1;
+      });
+      if (!sel.length || problems().length) return;
+      const existing = sel.filter(function(t) {
+        return isPastDay(t.date);
+      }).map(function(t) {
+        return t.date;
+      });
+      const go2 = existing.length ? ask({ title: "Replace " + existing.length + " past day" + (existing.length === 1 ? "" : "s") + "?", ok: "Replace", message: existing.join(", ") + (existing.length === 1 ? " is" : " are") + " already in the past days and will be replaced with the tabs from the workbook." }) : Promise.resolve(true);
+      go2.then(function(yes) {
+        if (!yes) return;
+        let kept = [];
+        return sel.reduce(function(chain, t) {
+          return chain.then(function() {
+            const day = Object.assign({}, t.day, { season: seasonFor(t.date, config()) });
+            return keepPastDay(t.date, day).then(function(ok) {
+              if (ok) kept.push(t.date);
+            });
           });
+        }, Promise.resolve()).then(function() {
+          if (!kept.length) return;
+          sel.forEach(function(t) {
+            if (kept.indexOf(t.date) > -1) t.pick = false;
+          });
+          renderTabs();
+          const tooOld = kept.filter(function(d) {
+            return !getState().history.days[d];
+          });
+          const keepDays = getState().config.currency && getState().config.currency.keepDays || 180;
+          toast("Kept " + kept.length + " past day" + (kept.length === 1 ? "" : "s") + ": " + kept.sort().join(", ") + "." + (tooOld.length ? " " + tooOld.join(", ") + (tooOld.length === 1 ? " is" : " are") + " more than " + keepDays + " days before the newest past day, so " + (tooOld.length === 1 ? "its" : "their") + " schedule is kept but " + (tooOld.length === 1 ? "its" : "their") + " hours do not count for currency or fairness (Settings, Currency)." : ""), tooOld.length ? "info" : "ok");
         });
-      }, Promise.resolve()).then(function() {
-        if (!kept.length) return;
-        sel.forEach(function(t) {
-          if (kept.indexOf(t.date) > -1) t.pick = false;
-        });
-        renderTabs();
-        const tooOld = kept.filter(function(d) {
-          return !getState().history.days[d];
-        });
-        const keepDays = getState().config.currency && getState().config.currency.keepDays || 180;
-        toast("Kept " + kept.length + " past day" + (kept.length === 1 ? "" : "s") + ": " + kept.sort().join(", ") + "." + (tooOld.length ? " " + tooOld.join(", ") + (tooOld.length === 1 ? " is" : " are") + " more than " + keepDays + " days before the newest past day, so " + (tooOld.length === 1 ? "its" : "their") + " schedule is kept but " + (tooOld.length === 1 ? "its" : "their") + " hours do not count for currency or fairness (Settings, Currency)." : ""), tooOld.length ? "info" : "ok");
       });
+    }
+    function editSelected() {
+      const sel = selected();
+      if (sel.length !== 1 || problems().length) return;
+      const t = sel[0];
+      const day = Object.assign({}, t.day, { season: seasonFor(t.date, config()) });
+      openImportedDay(day, t.date).then(function(yes) {
+        if (!yes) return;
+        navigate("view-schedule");
+        toast('Opened "' + t.name + '" as ' + t.date + " (" + day.people.length + " people).");
+      });
+    }
+    function bindTabs() {
+      const box = $15(px + "-tabs");
+      box.addEventListener("change", function(e) {
+        const t = e.target;
+        if (t.id === px + "-show-hidden") {
+          book.showHidden = t.checked;
+          renderTabs();
+          return;
+        }
+        if (t.dataset.tab !== void 0) {
+          book.tabs[+t.dataset.tab].pick = t.checked;
+          renderTabs();
+          return;
+        }
+        if (t.dataset.tabDate !== void 0) {
+          book.tabs[+t.dataset.tabDate].date = t.value;
+          renderTabs();
+        }
+      });
+      box.addEventListener("click", function(e) {
+        if (e.target.id === px + "-keep") keepSelected();
+        if (e.target.id === px + "-edit") editSelected();
+      });
+    }
+    $15(px + "-file-btn").addEventListener("click", function() {
+      $15(px + "-file").click();
     });
-  }
-  function editSelected() {
-    const sel = selected();
-    if (sel.length !== 1 || problems().length) return;
-    const t = sel[0];
-    const day = Object.assign({}, t.day, { season: seasonFor(t.date, config()) });
-    openImportedDay(day, t.date).then(function(yes) {
-      if (!yes) return;
-      navigate("view-schedule");
-      toast('Opened "' + t.name + '" as ' + t.date + " (" + day.people.length + " people).");
-    });
-  }
-  function bindTabs() {
-    const box = $15("open-tabs");
-    box.addEventListener("change", function(e) {
-      const t = e.target;
-      if (t.id === "open-show-hidden") {
-        book.showHidden = t.checked;
-        renderTabs();
-        return;
-      }
-      if (t.dataset.tab !== void 0) {
-        book.tabs[+t.dataset.tab].pick = t.checked;
-        renderTabs();
-        return;
-      }
-      if (t.dataset.tabDate !== void 0) {
-        book.tabs[+t.dataset.tabDate].date = t.value;
-        renderTabs();
-      }
-    });
-    box.addEventListener("click", function(e) {
-      if (e.target.id === "open-keep") keepSelected();
-      if (e.target.id === "open-edit") editSelected();
-    });
+    $15(px + "-file").addEventListener("change", onFile);
+    bindTabs();
   }
   function initImportDayUI() {
-    $15("open-file-btn").addEventListener("click", function() {
-      $15("open-file").click();
-    });
-    $15("open-file").addEventListener("change", onFile);
-    bindTabs();
+    workbookImport("open");
+    workbookImport("hist");
     $15("home-import").addEventListener("click", function() {
       navigate("view-open");
     });
